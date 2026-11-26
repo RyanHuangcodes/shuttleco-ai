@@ -1,0 +1,24 @@
+[project]
+name = "shuttleco-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "RHuangcode", email = "ryan.huangyuxuan@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14.0",
+    "chromadb>=1.5.9",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+shuttleco-ai = "shuttleco_ai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
