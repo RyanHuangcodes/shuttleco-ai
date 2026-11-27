@@ -1,14 +1,11 @@
-import anthropic
 import streamlit as st
 import yaml
-from dotenv import load_dotenv
 
-load_dotenv()  # This reads ANTHROPICS API key from .env
+from core.assistant import answer
 
 with open("orgs/shuttleco/config.yaml") as f:
     config = yaml.safe_load(f)
 
-client = anthropic.Anthropic()  # Find API key automically from claude library
 
 st.title(f"{config['name']} Assistant")
 
@@ -27,6 +24,9 @@ for m in st.session_state.messages:
 # and the loop above reruns the whole file on everynew
 # message
 
+# Update, the code is changed now that the brain is in place but now it
+# simply asks the brain to send everything to claude instead of doing it here
+
 # The chat gray texts says "Ask about..." untill user types something
 if prompt := st.chat_input("Ask about products, orders, returns..."):
     # save and show the user's message
@@ -35,15 +35,20 @@ if prompt := st.chat_input("Ask about products, orders, returns..."):
         st.markdown(prompt)
 
     # send the system prompt + full history to Claude
+    # ask the assistant's brain (core/assistant.py): it searches the docs (RAG),
+    # then sends the prompt + found sections + history to Claude
     with st.chat_message("assistant"):
-        response = client.messages.create(
-            model=config["model"],
-            max_tokens=1024,
-            system=config["system_prompt"],
-            messages=st.session_state.messages,
-        )
-        answer = response.content[0].text
-        st.markdown(answer)
+        # [:-1] = all messages except the one just added on line 33,
+        # because answer() adds the new message itself
+        reply, chunks = answer(prompt, st.session_state.messages[:-1], config)
+        st.markdown(reply)
+
+        # show which document sections the search found (lower distance = closer match)
+        with st.expander("Sources used"):
+            for c in chunks:
+                st.markdown(
+                    f"- **{c['source']}**: {c['section']} (distance {c['distance']:.2f})"
+                )
 
     # save Claude's reply so it's part of the history next time
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+    st.session_state.messages.append({"role": "assistant", "content": reply})
