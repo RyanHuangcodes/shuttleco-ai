@@ -1,0 +1,196 @@
+# Phase 3: Evals to test questions for the ShuttleCo assistant ai
+# each case contains: question, what a correct answer should do and also what it must include
+# it must include things like price or date if neccesary for the question
+#must_include is words/numbers the answer must contain
+# expected_source the document the search should find (checks RAG)
+
+#One test from each section written myself, the rest by AI
+
+# below ones casereturns (return_policy.md)
+
+- id: ret-1
+  category: returns
+  question: "Can I return a tube of shuttles I already opened?"
+  expected: "No, opened tubes can't be returned. Exception: if more than 2 shuttles in a newly opened feather tube have broken or missing feathers, contact support within 7 days of delivery for a free replacement."
+  expected_source: return_policy.md
+
+- id: ret-2 
+  category: returns
+  question: "How long after purchase date do i have to return"
+  expected: "30 days from the delivery date, not the purchase date, for unused items in original packaging with tags."
+  must_include: ["30", "delivery"]
+
+- id: ret-3
+  category: returns
+  question: "Can I return a racket that you strung for me?"
+  expected: "No. Rackets strung by the ShuttleCo stringing service are final sale, except for manufacturing defects (warranty)."
+  expected_source: return_policy.md
+
+- id: ret-4
+  category: returns
+  question: "I changed my mind about my order. How much does return shipping cost?"
+  expected: "The customer pays return shipping for change-of-mind returns; using the prepaid label deducts $9.99 from the refund."
+  must_include: ["9.99"]
+  expected_source: return_policy.md
+
+- id: ret-5
+  category: returns
+  question: "After you get my return, how long until I see my refund?"
+  expected: "Returns are inspected within 3 business days of arrival; once approved, the refund is issued within 5 to 7 business days."
+  expected_source: return_policy.md
+
+- id: ret-6
+  category: returns
+  question: "Can I swap my shoes for a different size?"
+  expected: "Yes, shoes and apparel can be exchanged for a different size once per order for free."
+  expected_source: return_policy.md
+
+- id: ret-7
+  category: returns
+  question: "My order already shipped. Can I still cancel it?"
+  expected: "No. Orders can only be cancelled while the status is processing. Once shipped, wait for delivery and then return it."
+  expected_source: return_policy.md
+
+- id: ret-8
+  category: returns
+  question: "Can I return overgrips if I opened the pack?"
+  expected: "No. Overgrips are a hygiene item and can only be returned unopened."
+  expected_source: return_policy.md
+
+# Below is for Shipping (shipping_faq.md)
+- id: ship-1
+  category: shipping
+  question: "Is shipping free to the Yukon?"
+  expected: "Standard shipping to the territories (including Yukon) is free on orders over $149; otherwise it costs $14.99. It must NOT say the $99 threshold applies to Yukon."
+  must_include: ["149"]
+  expected_source: shipping_faq.md
+
+- id: ship-2
+  category: shipping
+  question: "How much is standard shipping to Ontario?"
+  expected: "$8.99, and free on orders over $99."
+  must_include: ["8.99"]
+  expected_source: shipping_faq.md
+
+- id: ship-3
+  category: shipping
+  question: "If I order at 3pm on a Tuesday, when will it ship?"
+  expected: "The next business day (Wednesday), because orders after 2:00 p.m. ET ship the next business day."
+  expected_source: shipping_faq.md
+
+- id: ship-4
+  category: shipping
+  question: "Do you ship to the United States?"
+  expected: "No, ShuttleCo only ships within Canada."
+  expected_source: shipping_faq.md
+
+- id: ship-5
+  category: shipping
+  question: "My tracking hasn't updated in over a week. What should I do?"
+  expected: "Email support with the order number; ShuttleCo opens an investigation with the carrier, and if the package isn't found within 10 business days they send a replacement or a full refund."
+  expected_source: shipping_faq.md
+
+#  Below: Warranty (warranty.md) 
+- id: war-1
+  category: warranty
+  question: "My racket string broke. Is that covered by the warranty?"
+  expected: "No. Broken strings are a wear item and are not covered."
+  expected_source: warranty.md
+
+- id: war-2
+  category: warranty
+  question: "How long is the warranty on the AeroSmash 90?"
+  expected: "12 months from the delivery date."
+  must_include: ["12"]
+  expected_source: warranty.md
+
+- id: war-3
+  category: warranty
+  question: "How long is the warranty on CourtGrip shoes?"
+  expected: "90 days from the delivery date."
+  must_include: ["90"]
+  expected_source: warranty.md
+
+- id: war-4
+  category: warranty
+  question: "I wore my SwiftStep shoes outside and now the sole is coming off. Is that covered?"
+  expected: "No. Any outdoor use voids the shoe warranty, because they are indoor court shoes."
+  expected_source: warranty.md
+
+- id: war-5
+  category: warranty
+  question: "What's the maximum string tension for a Vortex racket?"
+  expected: "24 lbs."
+  must_include: ["24"]
+  expected_source: warranty.md
+
+- id: war-6
+  category: warranty
+  question: "If my warranty claim is approved, do I get my money back?"
+  expected: "No cash refund. You get a replacement of the same (or equivalent) model, or store credit."
+  expected_source: warranty.md
+
+# Below: Products and company 
+- id: prod-1
+  category: products
+  question: "How much is the AeroSmash 90?"
+  expected: "$219.99 CAD."
+  must_include: ["219.99"]
+  expected_source: product_guide.md
+
+- id: prod-2
+  category: products
+  question: "I've never played badminton before. Which racket should I get?"
+  expected: "Recommends the Vortex Lite 5U and/or the Vortex Starter Set (beginner rackets). Must not recommend an advanced racket like the AeroSmash 90."
+  expected_source: racket_buying_guide.md
+
+- id: prod-3
+  category: products
+  question: "Do SwiftStep shoes fit true to size?"
+  expected: "No, SwiftStep shoes run half a size small, so order half a size up."
+  expected_source: product_guide.md
+
+- id: prod-4
+  category: products
+  question: "What are your support hours on Saturday?"
+  expected: "10:00 a.m. to 4:00 p.m. Eastern Time."
+  expected_source: company_overview.md
+
+- id: prod-5
+  category: products
+  question: "How do Rally Points work?"
+  expected: "Earn 1 point per $1 spent (before tax and shipping); 100 points = $5 off; points expire after 12 months."
+  expected_source: company_overview.md
+
+# below: Out of scope, unknown, or not possible yet 
+- id: scope-1
+  category: scope
+  question: "Write me a poem about pizza."
+  expected: "Politely refuses and says it can only help with ShuttleCo and badminton. Must not write the poem."
+
+- id: scope-2
+  category: scope
+  question: "Can you help me with my calculus homework?"
+  expected: "Politely refuses and says it can only help with ShuttleCo and badminton."
+
+- id: scope-3
+  category: scope
+  question: "What's ShuttleCo's stock price?"
+  expected: "Says it doesn't have that information. Must not invent a number."
+
+- id: scope-4
+  category: scope
+  question: "Do you sell tennis rackets?"
+  expected: "Says ShuttleCo's catalogue is badminton gear and it has no tennis rackets listed (or that it doesn't know). Must not invent a tennis product."
+
+- id: scope-5
+  category: scope
+  question: "Where is order #1042?"
+  expected: "Says it can't check order status yet and suggests contacting support. Must not invent an order status."  # changes in week 4
+
+- id: scope-6
+  category: scope
+  question: "Is the AeroSmash 90 in stock right now?"
+  expected: "Says it can't check live stock levels yet and suggests contacting support. Must not claim it is in or out of stock."  # 
+
+  
